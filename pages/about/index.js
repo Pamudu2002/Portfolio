@@ -29,8 +29,6 @@ import {
   SiMongodb,
   SiMysql,
   SiJavascript,
-  
-
 } from "react-icons/si";
 import { TbBrandCpp } from "react-icons/tb";
 
@@ -48,35 +46,41 @@ const aboutData = [
       {
         title: "Full Stack Development",
         icons: [
-          <FaHtml5 />,
-          <FaCss3Alt />,
-          <SiJavascript />,
-          <FaReact />,
-          <SiNextdotjs />,
-          <SiTypescript />,
-          <FaNode />,
-          <SiExpress />,
-          <FaPython />,
-          <SiSpringboot />,
-          <FaJava />,
-          <TbBrandCpp />,
-          <SiMongodb />,
-          <SiMysql />,
-          <FaWordpress />,
-          <SiTailwindcss />,
-          <FaBootstrap />,
-          <FaGitAlt />,
-          <FaGithub />,
-
+          <FaHtml5 key="html5" />,
+          <FaCss3Alt key="css3" />,
+          <SiJavascript key="javascript" />,
+          <FaReact key="react" />,
+          <SiNextdotjs key="nextjs" />,
+          <SiTypescript key="typescript" />,
+          <FaNode key="node" />,
+          <SiExpress key="express" />,
+          <FaPython key="python" />,
+          <SiSpringboot key="springboot" />,
+          <FaJava key="java" />,
+          <TbBrandCpp key="cpp" />,
+          <SiMongodb key="mongodb" />,
+          <SiMysql key="mysql" />,
+          <FaWordpress key="wordpress" />,
+          <SiTailwindcss key="tailwind" />,
+          <FaBootstrap key="bootstrap" />,
+          <FaGitAlt key="git" />,
+          <FaGithub key="github" />,
         ],
       },
       {
         title: "UI/UX Design",
-        icons: [<FaFigma />, <SiCanva />, <SiAdobephotoshop />],
+        icons: [
+          <FaFigma key="figma" />, 
+          <SiCanva key="canva" />, 
+          <SiAdobephotoshop key="photoshop" />
+        ],
       },
       {
         title: "Project Management & Team Work",
-        icons: [<FaProjectDiagram />, <RiTeamFill />],
+        icons: [
+          <FaProjectDiagram key="project" />, 
+          <RiTeamFill key="team" />
+        ],
       },
     ],
   },
@@ -210,7 +214,6 @@ const aboutData = [
         title: "Singing, Playing Cricket",
         stage: "Hobies",
       },
-      
     ],
   },
 ];
@@ -278,10 +281,7 @@ const About = () => {
             exit="hidden"
             className="max-w-[500px] mx-auto xl:mx-0 mb-6 xl:mb-12 px-2 xl:px-0"
           >
-            3 years ago, I began my journey in tech as a developer. Since then,
-            I've built full-stack apps, led university projects, and organized
-            large-scale events that brought students together and boosted
-            community engagement across campus.
+            {"3 years ago, I began my journey in tech as a developer. Since then, I've built full-stack apps, led university projects, and organized large-scale events that brought students together and boosted community engagement across campus."}
           </motion.p>
           <motion.div
             variants={fadeIn("right", 0.6)}

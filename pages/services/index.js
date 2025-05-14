@@ -125,7 +125,7 @@ const Services = () => {
             </div>
             <h3 className="text-2xl md:text-3xl font-bold mb-4">Stay Updated!</h3>
             <p className="text-white/80 max-w-[700px] mb-8">
-              I'm not currently accepting outside projects, but I will be soon. 
+              {"I'm not currently accepting outside projects, but I will be soon."}
               Stay informed about my availability and upcoming services.
             </p>
             <Link href="/contact">
