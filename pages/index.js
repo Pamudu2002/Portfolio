@@ -11,7 +11,7 @@ const Home = () => {
   return (
     <>
       <Head>
-        <title>Welcome to Pamudu's Place</title>
+        <title>{"Welcome to Pamudu's Place"}</title>
         <meta
           name="description"
           content="Welcome to my portfolio website, where creativity meets technology. Explore my projects and discover how I can help you bring your ideas to life."

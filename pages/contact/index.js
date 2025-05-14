@@ -70,7 +70,7 @@ const Contact = () => {
   return (
     <>
       <Head>
-        <title>Let's Connect</title>
+        <title>{"Let's Connect"}</title>
         <meta
           name="description"
           content="Welcome to my portfolio website, where creativity meets technology. Explore my projects and discover how I can help you bring your ideas to life."
@@ -90,7 +90,7 @@ const Contact = () => {
               exit="hidden"
               className="h2 mb-4"
             >
-              Let's <span className="text-yellow-400">Connect</span>
+              {"Let's"} <span className="text-yellow-400">Connect</span>
             </motion.h2>
 
             <motion.p
@@ -100,9 +100,7 @@ const Contact = () => {
               exit="hidden"
               className="max-w-[500px] mx-auto xl:mx-0 mb-6 xl:mb-12 px-2 xl:px-0"
             >
-              Have a project in mind or want to collaborate? I'd love to hear
-              from you. Fill out the form or reach out directly through any of
-              the contact methods below.
+              {"Have a project in mind or want to collaborate? I'd love to hear from you. Fill out the form or reach out directly through any of the contact methods below."}
             </motion.p>
 
             {/* Contact Info */}
@@ -237,8 +235,7 @@ const Contact = () => {
             </form>
 
             <div className="text-center xl:text-left mt-6 text-white/50 text-sm pb-10">
-              * Your message will be sent directly to my email inbox. I'll get
-              back to you as soon as possible.
+              {"* Your message will be sent directly to my email inbox. I'll get back to you as soon as possible."}
             </div>
           </motion.div>
         </div>
