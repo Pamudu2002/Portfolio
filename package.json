@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
     "@next/font": "^13.4.4",
     "framer-motion": "^10.12.16",
     "next": "13.4.3",
@@ -18,7 +19,7 @@
     "react-icons": "^4.8.0",
     "react-tsparticles": "^2.9.3",
     "swiper": "^9.4.0",
-    "tailwind-scrollbar": "^3.0.4",
+    "tailwind-scrollbar": "^3.1.0",
     "tsparticles": "^2.9.3"
   },
   "devDependencies": {
