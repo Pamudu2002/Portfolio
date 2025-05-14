@@ -7,7 +7,7 @@ const Avatar = () => {
       alt="avatar"
       width={737}
       height={678}
-      className="translate-z-0 w-full h-full brightness-90"
+      className="translate-z-0 brightness-90"
     />
   </div>;
 };
