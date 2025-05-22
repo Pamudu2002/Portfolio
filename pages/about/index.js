@@ -212,7 +212,7 @@ const aboutData = [
       },
       {
         title: "Singing, Playing Cricket",
-        stage: "Hobies",
+        stage: "Hobbies",
       },
     ],
   },
