@@ -157,7 +157,7 @@ const Contact = () => {
                   href="https://drive.google.com/uc?export=download&id=1ku69aAtzYfhHO_TZMr794rEhyYsGAODc"
                   className="text-white/80 hover:text-yellow-400 transition-colors"
                 >
-                  <p className="text-yellow-400">Click here</p> to download my CV
+                  <span className="text-yellow-400">Click here</span> to download my CV
                 </a>
               </div>
 
