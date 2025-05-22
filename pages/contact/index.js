@@ -8,6 +8,7 @@ import Head from "next/head";
 // Icons
 import { FaWhatsapp, FaEnvelope, FaUser, FaPhone } from "react-icons/fa";
 import { HiPaperAirplane } from "react-icons/hi";
+import { PiReadCvLogoDuotone } from "react-icons/pi";
 
 const Contact = () => {
   const form = useRef();
@@ -144,6 +145,19 @@ const Contact = () => {
                   className="text-white/80 hover:text-yellow-400 transition-colors"
                 >
                   +94 71 882 3065
+                </a>
+              </div>
+
+              {/* CV */}
+              <div className="flex items-center gap-x-4">
+                <div className="flex justify-center items-center w-12 h-12 bg-yellow-400/10 rounded-full text-yellow-400">
+                  <PiReadCvLogoDuotone size={20} />
+                </div>
+                <a
+                  href="https://drive.google.com/uc?export=download&id=1ku69aAtzYfhHO_TZMr794rEhyYsGAODc"
+                  className="text-white/80 hover:text-yellow-400 transition-colors"
+                >
+                  <p className="text-yellow-400">Click here</p> to download my CV
                 </a>
               </div>
 
