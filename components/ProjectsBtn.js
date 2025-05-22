@@ -3,9 +3,9 @@ import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi2";
 const ProjectsBtn = () => {
   return <div className="mx-auto xl:mx-0">
-    <Link href="https://drive.google.com/uc?export=download&id=1ku69aAtzYfhHO_TZMr794rEhyYsGAODc" className="relative w-[185px] h-[185px] flex justify-center items-center bg-circleStar bg-cover bg-center bg-no-repeat group">
+    <Link href="/projects" className="relative w-[185px] h-[185px] flex justify-center items-center bg-circleStar bg-cover bg-center bg-no-repeat group">
       <Image 
-        src={'/rounded-text1.png'}
+        src={'/rounded-text.png'}
         width={141}
         height={148}
         alt="CV"
