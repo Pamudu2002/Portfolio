@@ -195,24 +195,16 @@ const aboutData = [
         stage: "Name",
       },
       {
-        title: "November 29, 2002",
-        stage: "Birthdate",
+        title: "Department of Computer Science & Engineering University of Moratuwa",
+        stage: "Education",
       },
       {
         title: "Taxila Central College",
         stage: "Education",
       },
       {
-        title: "Department of Computer Science & Engineering University of Moratuwa",
-        stage: "Education",
-      },
-      {
         title: "Sri Lanka",
         stage: "Motherland",
-      },
-      {
-        title: "Singing, Playing Cricket",
-        stage: "Hobbies",
       },
     ],
   },

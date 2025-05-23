@@ -148,19 +148,6 @@ const Contact = () => {
                 </a>
               </div>
 
-              {/* CV */}
-              <div className="flex items-center gap-x-4">
-                <div className="flex justify-center items-center w-12 h-12 bg-yellow-400/10 rounded-full text-yellow-400">
-                  <PiReadCvLogoDuotone size={20} />
-                </div>
-                <a
-                  href="https://drive.google.com/uc?export=download&id=1ku69aAtzYfhHO_TZMr794rEhyYsGAODc"
-                  className="text-white/80 hover:text-yellow-400 transition-colors"
-                >
-                  <span className="text-yellow-400 hover:text-white/80">Click here</span> to download my CV
-                </a>
-              </div>
-
               {/* WhatsApp Button */}
               <a
                 href="https://wa.me/94718823065"
@@ -249,7 +236,7 @@ const Contact = () => {
             </form>
 
             <div className="text-center xl:text-left mt-6 text-white/50 text-sm pb-10">
-              {"* Your message will be sent directly to my email inbox. I'll get back to you as soon as possible."}
+              {"Your message has been delivered directly to my email inbox. I will respond at my earliest convenience."}
             </div>
           </motion.div>
         </div>
