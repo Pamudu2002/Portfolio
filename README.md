@@ -1,1 +1,1 @@
-# ethan-portfolio-starter
+# Pamudu-Chandeepa-Portfolio
