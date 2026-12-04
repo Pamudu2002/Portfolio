@@ -4,50 +4,18 @@ import { fadeIn } from "../../variants";
 import Head from "next/head";
 
 // Icons
-import { MdOutlineDesignServices, MdDeveloperMode, MdOutlineManageAccounts } from "react-icons/md";
-import { FaCode, FaLaptopCode, FaServer, FaMobileAlt } from "react-icons/fa";
-import { SiWebflow, SiAdobexd } from "react-icons/si";
+import { MdDeveloperMode, MdOutlineManageAccounts } from "react-icons/md";
+import { FaCode } from "react-icons/fa";
+import { SiAdobexd } from "react-icons/si";
 import { BsArrowRight } from "react-icons/bs";
 import  Link  from "next/link";
 
 // Import Circles component (if used in your About page)
 import Circles from "../../components/Circles";
+import Icon from "../../components/Icon";
+import { getContent } from "../../lib/content";
 
-// Service data
-const services = [
-  {
-    icon: <FaLaptopCode />,
-    title: "Web Development",
-    description: "Creating responsive, modern websites and web applications using React, Next.js, and Node.js.",
-  },
-  {
-    icon: <FaServer />,
-    title: "Backend Development",
-    description: "Building robust server-side applications with Node.js, Python, and Spring Boot.",
-  },
-  {
-    icon: <MdOutlineDesignServices />,
-    title: "UI/UX Design",
-    description: "Designing user-centered interfaces that are both beautiful and functional using Figma and Adobe tools.",
-  },
-  {
-    icon: <FaMobileAlt />,
-    title: "Responsive Design",
-    description: "Creating websites that work flawlessly across all devices and screen sizes.",
-  },
-  {
-    icon: <SiWebflow />,
-    title: "CMS Development",
-    description: "Building custom WordPress solutions that are easy to manage and update.",
-  },
-  {
-    icon: <MdOutlineManageAccounts />,
-    title: "Project Management",
-    description: "Leading projects from concept to completion with effective communication and planning.",
-  },
-];
-
-const Services = () => {
+const Services = ({ services }) => {
   return (
     <>
      <Head>
@@ -105,7 +73,7 @@ const Services = () => {
                 key={index}
                 className="border border-white/20 rounded-xl p-6 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
               >
-                <div className="text-4xl text-yellow-400 mb-4">{service.icon}</div>
+                <div className="text-4xl text-yellow-400 mb-4"><Icon name={service.icon} /></div>
                 <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
                 <p className="text-white/70">{service.description}</p>
               </motion.div>
@@ -208,5 +176,11 @@ const Services = () => {
     </>
   );
 };
+
+// Content comes from the database. Saving in the admin panel refreshes the page;
+// `revalidate` is the fallback.
+export async function getStaticProps() {
+  return { props: { services: await getContent("services") }, revalidate: 60 };
+}
 
 export default Services;

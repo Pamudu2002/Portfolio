@@ -6,6 +6,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
+
+  // The admin panel has its own layout
+  if (router.pathname === '/admin') return <Component {...pageProps} />;
+
   return( 
   <Layout>
     <AnimatePresence mode='wait'>

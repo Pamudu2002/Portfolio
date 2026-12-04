@@ -4,13 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "db:setup": "node scripts/setup-db.js",
+    "build": "node scripts/setup-db.js && next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@next/font": "^13.4.4",
+    "@vercel/blob": "^2.9.0",
     "framer-motion": "^10.12.16",
     "next": "13.4.3",
     "react": "18.2.0",

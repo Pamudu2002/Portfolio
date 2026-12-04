@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { fadeIn } from "../../variants";
 import Circles from "../../components/Circles";
 import Head from "next/head";
+import { getContent } from "../../lib/content";
 
 // Modal Component
 const ArticleModal = ({ article, isOpen, onClose }) => {
@@ -137,7 +138,7 @@ const ArticleModal = ({ article, isOpen, onClose }) => {
               </div>
 
               {/* Visit link button */}
-              {article.category === "Development & Engineering" && (
+              {article.link && (
                 <a
                   href={article.link}
                   target="_blank"
@@ -228,7 +229,7 @@ const ArticleCard = ({ article, index, onViewMore }) => {
 };
 
 // Articles component
-const Projects = () => {
+const Projects = ({ projects: articlesData }) => {
   // Reference for carousel
   const mobileCarouselRef = useRef(null);
   const desktopCarouselRef = useRef(null);
@@ -258,143 +259,9 @@ const Projects = () => {
   }, []);
 
   // Categories for filtering
-  const categories = ["All", "Development & Engineering", "Creative & Media"];
-
-  // Dummy article data
-  const articlesData = [
-    {
-      id: 1,
-      title: "HireLanka - Vehicle Booking System",
-      description: [
-        "HireLanka is a modern vehicle booking platform built to simplify and enhance the way people rent and reserve vehicles across Sri Lanka 🇱🇰. A clean and responsive user interface allows travelers to easily browse vehicles, compare rates, and make bookings in just a few clicks.",
-        "From everyday rides 🚙 to luxury travel 🚐, HireLanka ensures smooth and secure transportation solutions. The system also includes real-time availability updates, secure payment integration 💳, and a powerful admin dashboard for effective fleet and booking management.",
-        "✨ Key Features:",
-        "🔍 Easy vehicle search & booking",
-        "⏱️ Real-time availability tracking",
-        "🔐 Secure payment integration",
-        "🛠️ Admin panel for fleet & booking management",
-        "📱 Fully responsive for mobile & desktop",
-      ],
-      category: "Development & Engineering",
-      image: "/Projects/hirelanka.png",
-      date: "Feb 2025 - Apr 2025",
-      link: "https://hirelanka.com/",
-      skills: ["React.js", "Node.js", "Tailwind CSS", "Express.js", "MongoDB"],
-    },
-    {
-      id: 2,
-      title: "Spirit11 - Fantasy Cricket League",
-      description: [
-        "Spirit11 is an interactive fantasy cricket web application designed to elevate the thrill of cricket tournaments by allowing users to build their dream teams and compete with others based on real match performances. Built with sports enthusiasts in mind, Spirit11 brings the excitement of strategic team building and live competition right to your screen! 🖥️📱",
-        "The platform allows users to register, create fantasy teams from real university players 🧢, earn points based on actual match stats 📊, and climb up the leaderboard to win exciting rewards 🏆.",
-        "🚀 This project was developed within 36 hours during the MoraSpirit Hackathon 2024 and was selected as one of the Top 10 finalists from dozens of submissions! 💡🔥",
-        "✨ Key Features:",
-        "🧑‍💻 User registration & login",
-        "🧢 Create and manage fantasy cricket teams",
-        "📈 Real-time points calculation based on live match data",
-        "🏅 Dynamic leaderboard & reward system",
-        "🎮 Smooth, responsive, and engaging UI",
-      ],
-      category: "Development & Engineering",
-      image: "/Projects/spiritx.png",
-      date: "Mar 2025 - Mar 2025",
-      link: "https://github.com/SGeesan/SpiritX_Codemasters_2",
-      skills: ["React.js", "Node.js", "Tailwind CSS", "Express.js", "MongoDB"],
-    },
-    {
-      id: 3,
-      title: "Single Vendor E commerce Platform",
-      description: [
-        "Our Semester 3 project was a Single Vendor E-Commerce Platform designed and developed using MySQL and SQL, focusing on practical application of advanced database concepts. This project replicates the core functionalities of a real-world online store 🛍️, including product listings, user management, order processing, and transaction handling.",
-        "We designed a robust relational database architecture to ensure efficient data handling, integrity, and scalability. Through well-structured SQL queries, procedures, and triggers, the system supported seamless customer interactions and back-end operations.",
-        "💡 This project helped us gain hands-on experience in ER modeling, SQL optimization, and database-driven application development — essential skills for real-world software engineering.",
-        "✨ Key Features:",
-        "📦 Product & inventory management",
-        "🧑‍💻 User account registration and login",
-        "🛒 Cart and order management",
-        "💳 Transaction handling",
-        "📊 Admin functionalities for inventory and orders",
-      ],
-      category: "Development & Engineering",
-      image: "/Projects/ecommerce.jpeg",
-      date: "Jul 2024 - Oct 2024",
-      link: "https://github.com/kavienanj/single_vendor_ecommerce",
-      skills: ["Next.js", "Node.js", "XAMPP", "SQL", "MySQL"],
-    },
-    {
-      id: 4,
-      title: "MoraSpirit Cricket Fiesta' 24",
-      description: [
-        "As Co-Chairperson of the Moraspirit Cricket Fiesta 2024, held on September 14th and 15th, I had the privilege of co-leading an exhilarating cricket tournament that featured 36 teams—20 from the university category and 16 from the open category. Powered by Cool Planet, this event was the largest softball cricketing competition at the University of Moratuwa.",
-        "A brilliant marketing plan was instrumental in attracting these teams, effectively promoting the event through various channels to ensure a diverse and competitive lineup. With seamless coordination and teamwork, the event showcased two days of thrilling matches, bringing together players from diverse backgrounds. Our focus on detailed planning and efficient logistics ensured a smooth experience for all participants and attendees, creating an exciting atmosphere that promoted sportsmanship and competition. The entire Moraspirit team played a vital role in making this event a reality, showcasing exceptional teamwork and dedication. This event was a remarkable achievement in my leadership journey, and I am proud to have been part of such an impactful tournament.",
-      ],
-      category: "Creative & Media",
-      image: "/Projects/mspcr.jpeg",
-      date: "Jul 2024 - Sep 2024",
-      link: "/",
-      skills: [
-        "Cricket",
-        "Event Management",
-        "Marketing Strategy ",
-        "Strategic Planning",
-      ],
-    },
-    {
-      id: 5,
-      title: "MoraSpirit Food Carnival",
-      description: [
-        "As Co-Chairperson of the MoraSpirit Food Festival on August 21st, 2024, I had the incredible opportunity to co-lead a large-scale event that attracted over 4000 university students. The festival was a vibrant celebration of food, culture, and community, featuring a variety of food stalls, live performances, and interactive activities. With over 20 vendors and an amazing turnout, the event exceeded expectations and became a standout moment on the university calendar.",
-        "In my role, I collaborated closely with the Pillar Head, Assistant Pillar Head, and Chief Strategic Officer, ensuring smooth communication and coordination across all aspects of the event. From vendor management to logistical arrangements, every detail was meticulously planned, allowing us to deliver a well-organized and enjoyable experience. The energy and excitement on the day of the festival were a testament to our team’s dedication, and I’m incredibly proud of the positive feedback we received from both attendees and participants.",
-        "This experience was not just a highlight in my leadership journey but also a perfect example of what can be achieved through teamwork and careful execution.",
-      ],
-      category: "Creative & Media",
-      image: "/Projects/foodcarnival.jpeg",
-      date: "Apr 2024 - Aug 2024",
-      link: "/",
-      skills: [
-        "Project Management",
-        "Marketing Strategy",
-        "Strategic Planning",
-      ],
-    },
-    {
-      id: 6,
-      title: "Team Divinus - SLIOT Challenge 2024",
-      description: [
-        "Our project is a smart street lighting solution designed to reduce energy consumption by automatically turning on street lights only when a vehicle is approaching. 🌃🚗",
-        "Built using IoT-based sensing and automation techniques, the system detects the presence of vehicles using sensors and instantly triggers the corresponding street lights ahead of the vehicle's path. This intelligent lighting method not only saves power 🔋 but also ensures road safety by providing timely illumination. 🌟",
-        "🚀 This project was developed as part of the SLIoT Challenge 2024 and was proudly selected as a Semi-Finalist 🏅, recognized for its innovation and impact in promoting sustainable smart city solutions. 🌱🏙️",
-        "✨ Key Features:",
-        "🚗 Vehicle detection using IR/ultrasonic sensors",
-        "💡 Automatic light control based on motion",
-        "⚡ Energy-efficient and cost-effective",
-        "🌍 Promotes sustainable smart city practices",
-        "📟 Microcontroller-based implementation",
-      ],
-      category: "Development & Engineering",
-      image: "/Projects/sliot.png",
-      date: "Dec 2023 - Feb 2024",
-      link: "/",
-      skills: ["C/C++ (Arduino IDE)", "Python", "ESP32 Cam"],
-    },
-    {
-      id: 7,
-      title: "Epilogue' 23",
-      description: [
-        "I had the privilege of serving as the Logistics Leader for Epilogue'23, a groundbreaking musical event that took place on July 29th, 2023, at the University of Moratuwa. This event attracted an audience of over 3500 people and redefined the scale of musical extravaganzas in our university’s history. I was responsible for overseeing the entire logistics operation, ensuring seamless coordination between teams and managing the event's intricate details. Epilogue'23 stands as one of the most memorable musical nights, and I’m proud to have played a key role in making it a huge success.",
-      ],
-      category: "Creative & Media",
-      image: "/Projects/epilogue.jpeg",
-      date: "May 2023 - Jul 2023",
-      link: "/",
-      skills: [
-        "Project Management",
-        "Crowd Control",
-        "Logistics Management",
-        "Budget Management",
-        "Negotiation",
-      ],
-    },
+  const categories = [
+    "All",
+    ...new Set(articlesData.map((article) => article.category)),
   ];
 
   // Handle view more click
@@ -780,5 +647,11 @@ const Projects = () => {
     </>
   );
 };
+
+// Content comes from the database. Saving in the admin panel refreshes the page;
+// `revalidate` is the fallback.
+export async function getStaticProps() {
+  return { props: { projects: await getContent("projects") }, revalidate: 60 };
+}
 
 export default Projects;

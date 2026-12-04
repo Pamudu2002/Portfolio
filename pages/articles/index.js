@@ -6,6 +6,7 @@ import { fadeIn } from "../../variants";
 import Circles from "../../components/Circles";
 import Bulb from "../../components/Bulb";
 import Head from "next/head";
+import { getContent } from "../../lib/content";
 
 // Article card component
 const ArticleCard = ({ article, index }) => {
@@ -68,7 +69,7 @@ const ArticleCard = ({ article, index }) => {
 };
 
 // Articles component
-const Articles = () => {
+const Articles = ({ articles: articlesData }) => {
   // Reference for carousel
   const mobileCarouselRef = useRef(null);
   const desktopCarouselRef = useRef(null);
@@ -96,100 +97,9 @@ const Articles = () => {
   }, []);
 
   // Categories for filtering
-  const categories = ["All", "C++", "Data Structures"];
-
-  // Dummy article data
-  const articlesData = [
-    {
-      id: 1,
-      title: "Introduction to C++ (Part I)",
-      description:
-        "Learn the fundamentals of C++ programming language including syntax, variables, and basic control structures.",
-      category: "C++",
-      image: "/Articles/article1.png",
-      date: "May 18, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/introduction-to-c-part-i.html",
-    },
-    {
-      id: 2,
-      title: "Introduction to C++ (Part II)",
-      description:
-        "Understand how to implement classes, inheritance, polymorphism, and encapsulation in C++ applications.",
-      category: "C++",
-      image: "/Articles/article2.png",
-      date: "May 18, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/introduction-to-c-part-ii.html",
-    },
-    {
-      id: 3,
-      title: "Introduction to C++ (Part III)",
-      description:
-        "Explore the Standard Template Library (STL) and its powerful collection of containers and algorithms.",
-      category: "C++",
-      image: "/Articles/article3.png",
-      date: "May 19, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/introduction-to-c-part-iii.html",
-    },
-    {
-      id: 4,
-      title: "Arrays",
-      description:
-        "A deep dive into array and linked list implementations, with performance comparisons and use cases.",
-      category: "Data Structures",
-      image: "/Articles/article4.png",
-      date: "May 20, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/arrays.html",
-    },
-    {
-      id: 5,
-      title: "Linked Lists",
-      description:
-        "Learn how to implement and traverse tree and graph data structures efficiently in your applications.",
-      category: "Data Structures",
-      image: "/Articles/article5.png",
-      date: "May 20, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/linked-list.html",
-    },
-    {
-      id: 6,
-      title: "Stack and Queue",
-      description:
-        "Master various sorting and searching algorithms and understand their time and space complexity.",
-      category: "Data Structures",
-      image: "/Articles/article6.png",
-      date: "May 20, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/stack-and-queue.html",
-    },
-    {
-      id: 7,
-      title: "Tree Data Structure",
-      description:
-        "Master various sorting and searching algorithms and understand their time and space complexity.",
-      category: "Data Structures",
-      image: "/Articles/article7.png",
-      date: "May 21, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/tree-data-structure.html",
-    },
-    {
-      id: 8,
-      title: "Binary Tree",
-      description:
-        "Master various sorting and searching algorithms and understand their time and space complexity.",
-      category: "Data Structures",
-      image: "/Articles/article8.png",
-      date: "May 24, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/binary-tree.html",
-    },
-    {
-      id: 9,
-      title: "Binary Search Tree (BST)",
-      description:
-        "Master various sorting and searching algorithms and understand their time and space complexity.",
-      category: "Data Structures",
-      image: "/Articles/article9.png",
-      date: "May 26, 2024",
-      link: "https://edpsychohub.blogspot.com/2024/05/binary-search-tree-bst.html",
-    },
+  const categories = [
+    "All",
+    ...new Set(articlesData.map((article) => article.category)),
   ];
 
   // Filter articles based on active category
@@ -549,5 +459,11 @@ const Articles = () => {
     </>
   );
 };
+
+// Content comes from the database. Saving in the admin panel refreshes the page;
+// `revalidate` is the fallback.
+export async function getStaticProps() {
+  return { props: { articles: await getContent("articles") }, revalidate: 60 };
+}
 
 export default Articles;

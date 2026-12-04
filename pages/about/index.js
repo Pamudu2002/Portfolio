@@ -1,216 +1,16 @@
 import React, { useState } from "react";
 import Head from "next/head";
 
-// icons
-import { RiTeamFill } from "react-icons/ri";
-import {
-  FaReact,
-  FaWordpress,
-  FaFigma,
-  FaPython,
-  FaNode,
-  FaProjectDiagram,
-  FaBootstrap,
-  FaGitAlt,
-  FaGithub,
-  FaHtml5,
-  FaCss3Alt,
-  FaJava,
-} from "react-icons/fa";
-
-import {
-  SiNextdotjs,
-  SiSpringboot,
-  SiCanva,
-  SiAdobephotoshop,
-  SiTailwindcss,
-  SiTypescript,
-  SiExpress,
-  SiMongodb,
-  SiMysql,
-  SiJavascript,
-} from "react-icons/si";
-import { TbBrandCpp } from "react-icons/tb";
-
 import Avatar from "../../components/Avatar";
 import Circles from "../../components/Circles";
+import Icon from "../../components/Icon";
+import { getContent } from "../../lib/content";
+import { aboutSections, contentTypes } from "../../lib/contentTypes";
 import CountUp from "react-countup";
 import { motion } from "framer-motion";
 import { fadeIn } from "../../variants";
 
-//  data
-const aboutData = [
-  {
-    title: "skills",
-    info: [
-      {
-        title: "Full Stack Development",
-        icons: [
-          <FaHtml5 key="html5" />,
-          <FaCss3Alt key="css3" />,
-          <SiJavascript key="javascript" />,
-          <FaReact key="react" />,
-          <SiNextdotjs key="nextjs" />,
-          <SiTypescript key="typescript" />,
-          <FaNode key="node" />,
-          <SiExpress key="express" />,
-          <FaPython key="python" />,
-          <SiSpringboot key="springboot" />,
-          <FaJava key="java" />,
-          <TbBrandCpp key="cpp" />,
-          <SiMongodb key="mongodb" />,
-          <SiMysql key="mysql" />,
-          <FaWordpress key="wordpress" />,
-          <SiTailwindcss key="tailwind" />,
-          <FaBootstrap key="bootstrap" />,
-          <FaGitAlt key="git" />,
-          <FaGithub key="github" />,
-        ],
-      },
-      {
-        title: "UI/UX Design",
-        icons: [
-          <FaFigma key="figma" />, 
-          <SiCanva key="canva" />, 
-          <SiAdobephotoshop key="photoshop" />
-        ],
-      },
-      {
-        title: "Project Management & Team Work",
-        icons: [
-          <FaProjectDiagram key="project" />, 
-          <RiTeamFill key="team" />
-        ],
-      },
-    ],
-  },
-  {
-    title: "awards",
-    info: [
-      {
-        title: "SpiritX Coding Challenge - Top 10",
-        stage: "2025",
-      },
-      {
-        title: "MoraExtreame by IEEE - Top 40",
-        stage: "2024",
-      },
-      {
-        title: "Best Pillar Member - MoraSpirit",
-        stage: "2023 - 2024",
-      },
-      {
-        title: "Mind Chanllenge'24 - Participant",
-        stage: "2024",
-      },
-    ],
-  },
-  {
-    title: "experience",
-    info: [
-      {
-        title: "Computer Science & Engineering University of Moratuwa",
-        stage: "Present",
-      },
-      {
-        title: "Software Engineer - WIWIS AI",
-        stage: "2025 - Present",
-      },
-      {
-        title: "Head of Special Projects Pillar - MoraSpirit",
-        stage: "2025 - Present",
-      },
-      {
-        title: "Member of Special Projects Pillar - MoraSpirit",
-        stage: "2023 - 2025",
-      },
-      {
-        title: "Co-Chairperson Cricket Fiesta - MoraSpirit",
-        stage: "2024",
-      },
-      {
-        title: "Co-Chairperson Food Carnival - MoraSpirit",
-        stage: "2024",
-      },
-      {
-        title: "OC Member Spitzer 2.0 - MoraSpirit",
-        stage: "2023",
-      },
-      {
-        title: "Logistics Team Leader Epilogue'23 - MoraSpirit",
-        stage: "2023",
-      },
-      {
-        title: "OC Member SLIOT Challenge - SLIOT",
-        stage: "2025",
-      },
-    ],
-  },
-  {
-    title: "certifications",
-    info: [
-      {
-        title: "Advanced React - Meta",
-        stage: "2025",
-      },
-      {
-        title: "React Basics - Meta",
-        stage: "2024",
-      },
-      {
-        title: "Python Programming - UOM",
-        stage: "2023",
-      },
-      {
-        title: "Web Design for Beginners - UOM",
-        stage: "2023",
-      },
-      {
-        title: "Freelance Master Course - Udemy",
-        stage: "2023",
-      },
-      {
-        title: "NFT Crypto Master Course - Udemy",
-        stage: "2023",
-      },
-      {
-        title: "Social Media Marketing Master Course - Udemy",
-        stage: "2023",
-      },
-      {
-        title: "Youtube Master Course - Udemy",
-        stage: "2022",
-      },
-      {
-        title: "Python for Beginners - UOM",
-        stage: "2022",
-      },
-    ],
-  },
-  {
-    title: "personal info",
-    info: [
-      {
-        title: "Pamudu Chandeepa Lokuhewa",
-        stage: "Name",
-      },
-      {
-        title: "Department of Computer Science & Engineering University of Moratuwa",
-        stage: "Education",
-      },
-      {
-        title: "Taxila Central College",
-        stage: "Education",
-      },
-      {
-        title: "Sri Lanka",
-        stage: "Motherland",
-      },
-    ],
-  },
-];
-
-const About = () => {
+const About = ({ aboutData }) => {
   const [index, setIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -387,11 +187,11 @@ const About = () => {
                       </div>
                       
                       {/* Icons display */}
-                      {item.icons && (
+                      {item.icons?.length > 0 && (
                         <div className="flex flex-wrap gap-3 mt-2">
-                          {item.icons.map((icon, iconIndex) => (
+                          {item.icons.map((icon) => (
                             <motion.div
-                              key={iconIndex}
+                              key={icon}
                               className="text-2xl text-white bg-black/30 p-2 rounded-full"
                               whileHover={{ 
                                 scale: 1.2, 
@@ -400,7 +200,7 @@ const About = () => {
                               }}
                               transition={{ type: "spring", stiffness: 400 }}
                             >
-                              {icon}
+                              <Icon name={icon} />
                             </motion.div>
                           ))}
                         </div>
@@ -417,5 +217,17 @@ const About = () => {
     </>
   );
 };
+
+// Content comes from the database. Saving in the admin panel refreshes the page;
+// `revalidate` is the fallback.
+export async function getStaticProps() {
+  const aboutData = await Promise.all(
+    aboutSections.map(async (section) => ({
+      title: contentTypes[section].label.toLowerCase(),
+      info: await getContent(section),
+    }))
+  );
+  return { props: { aboutData }, revalidate: 60 };
+}
 
 export default About;

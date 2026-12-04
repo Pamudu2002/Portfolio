@@ -1,0 +1,411 @@
+{
+  "projects": [
+    {
+      "title": "HireLanka - Vehicle Booking System",
+      "description": [
+        "HireLanka is a modern vehicle booking platform built to simplify and enhance the way people rent and reserve vehicles across Sri Lanka 🇱🇰. A clean and responsive user interface allows travelers to easily browse vehicles, compare rates, and make bookings in just a few clicks.",
+        "From everyday rides 🚙 to luxury travel 🚐, HireLanka ensures smooth and secure transportation solutions. The system also includes real-time availability updates, secure payment integration 💳, and a powerful admin dashboard for effective fleet and booking management.",
+        "✨ Key Features:",
+        "🔍 Easy vehicle search & booking",
+        "⏱️ Real-time availability tracking",
+        "🔐 Secure payment integration",
+        "🛠️ Admin panel for fleet & booking management",
+        "📱 Fully responsive for mobile & desktop"
+      ],
+      "category": "Development & Engineering",
+      "image": "/Projects/hirelanka.png",
+      "date": "Feb 2025 - Apr 2025",
+      "link": "https://hirelanka.com/",
+      "skills": [
+        "React.js",
+        "Node.js",
+        "Tailwind CSS",
+        "Express.js",
+        "MongoDB"
+      ]
+    },
+    {
+      "title": "Spirit11 - Fantasy Cricket League",
+      "description": [
+        "Spirit11 is an interactive fantasy cricket web application designed to elevate the thrill of cricket tournaments by allowing users to build their dream teams and compete with others based on real match performances. Built with sports enthusiasts in mind, Spirit11 brings the excitement of strategic team building and live competition right to your screen! 🖥️📱",
+        "The platform allows users to register, create fantasy teams from real university players 🧢, earn points based on actual match stats 📊, and climb up the leaderboard to win exciting rewards 🏆.",
+        "🚀 This project was developed within 36 hours during the MoraSpirit Hackathon 2024 and was selected as one of the Top 10 finalists from dozens of submissions! 💡🔥",
+        "✨ Key Features:",
+        "🧑‍💻 User registration & login",
+        "🧢 Create and manage fantasy cricket teams",
+        "📈 Real-time points calculation based on live match data",
+        "🏅 Dynamic leaderboard & reward system",
+        "🎮 Smooth, responsive, and engaging UI"
+      ],
+      "category": "Development & Engineering",
+      "image": "/Projects/spiritx.png",
+      "date": "Mar 2025 - Mar 2025",
+      "link": "https://github.com/SGeesan/SpiritX_Codemasters_2",
+      "skills": [
+        "React.js",
+        "Node.js",
+        "Tailwind CSS",
+        "Express.js",
+        "MongoDB"
+      ]
+    },
+    {
+      "title": "Single Vendor E commerce Platform",
+      "description": [
+        "Our Semester 3 project was a Single Vendor E-Commerce Platform designed and developed using MySQL and SQL, focusing on practical application of advanced database concepts. This project replicates the core functionalities of a real-world online store 🛍️, including product listings, user management, order processing, and transaction handling.",
+        "We designed a robust relational database architecture to ensure efficient data handling, integrity, and scalability. Through well-structured SQL queries, procedures, and triggers, the system supported seamless customer interactions and back-end operations.",
+        "💡 This project helped us gain hands-on experience in ER modeling, SQL optimization, and database-driven application development — essential skills for real-world software engineering.",
+        "✨ Key Features:",
+        "📦 Product & inventory management",
+        "🧑‍💻 User account registration and login",
+        "🛒 Cart and order management",
+        "💳 Transaction handling",
+        "📊 Admin functionalities for inventory and orders"
+      ],
+      "category": "Development & Engineering",
+      "image": "/Projects/ecommerce.jpeg",
+      "date": "Jul 2024 - Oct 2024",
+      "link": "https://github.com/kavienanj/single_vendor_ecommerce",
+      "skills": [
+        "Next.js",
+        "Node.js",
+        "XAMPP",
+        "SQL",
+        "MySQL"
+      ]
+    },
+    {
+      "title": "MoraSpirit Cricket Fiesta' 24",
+      "description": [
+        "As Co-Chairperson of the Moraspirit Cricket Fiesta 2024, held on September 14th and 15th, I had the privilege of co-leading an exhilarating cricket tournament that featured 36 teams—20 from the university category and 16 from the open category. Powered by Cool Planet, this event was the largest softball cricketing competition at the University of Moratuwa.",
+        "A brilliant marketing plan was instrumental in attracting these teams, effectively promoting the event through various channels to ensure a diverse and competitive lineup. With seamless coordination and teamwork, the event showcased two days of thrilling matches, bringing together players from diverse backgrounds. Our focus on detailed planning and efficient logistics ensured a smooth experience for all participants and attendees, creating an exciting atmosphere that promoted sportsmanship and competition. The entire Moraspirit team played a vital role in making this event a reality, showcasing exceptional teamwork and dedication. This event was a remarkable achievement in my leadership journey, and I am proud to have been part of such an impactful tournament."
+      ],
+      "category": "Creative & Media",
+      "image": "/Projects/mspcr.jpeg",
+      "date": "Jul 2024 - Sep 2024",
+      "link": "",
+      "skills": [
+        "Cricket",
+        "Event Management",
+        "Marketing Strategy",
+        "Strategic Planning"
+      ]
+    },
+    {
+      "title": "MoraSpirit Food Carnival",
+      "description": [
+        "As Co-Chairperson of the MoraSpirit Food Festival on August 21st, 2024, I had the incredible opportunity to co-lead a large-scale event that attracted over 4000 university students. The festival was a vibrant celebration of food, culture, and community, featuring a variety of food stalls, live performances, and interactive activities. With over 20 vendors and an amazing turnout, the event exceeded expectations and became a standout moment on the university calendar.",
+        "In my role, I collaborated closely with the Pillar Head, Assistant Pillar Head, and Chief Strategic Officer, ensuring smooth communication and coordination across all aspects of the event. From vendor management to logistical arrangements, every detail was meticulously planned, allowing us to deliver a well-organized and enjoyable experience. The energy and excitement on the day of the festival were a testament to our team’s dedication, and I’m incredibly proud of the positive feedback we received from both attendees and participants.",
+        "This experience was not just a highlight in my leadership journey but also a perfect example of what can be achieved through teamwork and careful execution."
+      ],
+      "category": "Creative & Media",
+      "image": "/Projects/foodcarnival.jpeg",
+      "date": "Apr 2024 - Aug 2024",
+      "link": "",
+      "skills": [
+        "Project Management",
+        "Marketing Strategy",
+        "Strategic Planning"
+      ]
+    },
+    {
+      "title": "Team Divinus - SLIOT Challenge 2024",
+      "description": [
+        "Our project is a smart street lighting solution designed to reduce energy consumption by automatically turning on street lights only when a vehicle is approaching. 🌃🚗",
+        "Built using IoT-based sensing and automation techniques, the system detects the presence of vehicles using sensors and instantly triggers the corresponding street lights ahead of the vehicle's path. This intelligent lighting method not only saves power 🔋 but also ensures road safety by providing timely illumination. 🌟",
+        "🚀 This project was developed as part of the SLIoT Challenge 2024 and was proudly selected as a Semi-Finalist 🏅, recognized for its innovation and impact in promoting sustainable smart city solutions. 🌱🏙️",
+        "✨ Key Features:",
+        "🚗 Vehicle detection using IR/ultrasonic sensors",
+        "💡 Automatic light control based on motion",
+        "⚡ Energy-efficient and cost-effective",
+        "🌍 Promotes sustainable smart city practices",
+        "📟 Microcontroller-based implementation"
+      ],
+      "category": "Development & Engineering",
+      "image": "/Projects/sliot.png",
+      "date": "Dec 2023 - Feb 2024",
+      "link": "",
+      "skills": [
+        "C/C++ (Arduino IDE)",
+        "Python",
+        "ESP32 Cam"
+      ]
+    },
+    {
+      "title": "Epilogue' 23",
+      "description": [
+        "I had the privilege of serving as the Logistics Leader for Epilogue'23, a groundbreaking musical event that took place on July 29th, 2023, at the University of Moratuwa. This event attracted an audience of over 3500 people and redefined the scale of musical extravaganzas in our university’s history. I was responsible for overseeing the entire logistics operation, ensuring seamless coordination between teams and managing the event's intricate details. Epilogue'23 stands as one of the most memorable musical nights, and I’m proud to have played a key role in making it a huge success."
+      ],
+      "category": "Creative & Media",
+      "image": "/Projects/epilogue.jpeg",
+      "date": "May 2023 - Jul 2023",
+      "link": "",
+      "skills": [
+        "Project Management",
+        "Crowd Control",
+        "Logistics Management",
+        "Budget Management",
+        "Negotiation"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "title": "Introduction to C++ (Part I)",
+      "description": "Learn the fundamentals of C++ programming language including syntax, variables, and basic control structures.",
+      "category": "C++",
+      "image": "/Articles/article1.png",
+      "date": "May 18, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/introduction-to-c-part-i.html"
+    },
+    {
+      "title": "Introduction to C++ (Part II)",
+      "description": "Understand how to implement classes, inheritance, polymorphism, and encapsulation in C++ applications.",
+      "category": "C++",
+      "image": "/Articles/article2.png",
+      "date": "May 18, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/introduction-to-c-part-ii.html"
+    },
+    {
+      "title": "Introduction to C++ (Part III)",
+      "description": "Explore the Standard Template Library (STL) and its powerful collection of containers and algorithms.",
+      "category": "C++",
+      "image": "/Articles/article3.png",
+      "date": "May 19, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/introduction-to-c-part-iii.html"
+    },
+    {
+      "title": "Arrays",
+      "description": "A deep dive into array and linked list implementations, with performance comparisons and use cases.",
+      "category": "Data Structures",
+      "image": "/Articles/article4.png",
+      "date": "May 20, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/arrays.html"
+    },
+    {
+      "title": "Linked Lists",
+      "description": "Learn how to implement and traverse tree and graph data structures efficiently in your applications.",
+      "category": "Data Structures",
+      "image": "/Articles/article5.png",
+      "date": "May 20, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/linked-list.html"
+    },
+    {
+      "title": "Stack and Queue",
+      "description": "Master various sorting and searching algorithms and understand their time and space complexity.",
+      "category": "Data Structures",
+      "image": "/Articles/article6.png",
+      "date": "May 20, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/stack-and-queue.html"
+    },
+    {
+      "title": "Tree Data Structure",
+      "description": "Master various sorting and searching algorithms and understand their time and space complexity.",
+      "category": "Data Structures",
+      "image": "/Articles/article7.png",
+      "date": "May 21, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/tree-data-structure.html"
+    },
+    {
+      "title": "Binary Tree",
+      "description": "Master various sorting and searching algorithms and understand their time and space complexity.",
+      "category": "Data Structures",
+      "image": "/Articles/article8.png",
+      "date": "May 24, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/binary-tree.html"
+    },
+    {
+      "title": "Binary Search Tree (BST)",
+      "description": "Master various sorting and searching algorithms and understand their time and space complexity.",
+      "category": "Data Structures",
+      "image": "/Articles/article9.png",
+      "date": "May 26, 2024",
+      "link": "https://edpsychohub.blogspot.com/2024/05/binary-search-tree-bst.html"
+    }
+  ],
+  "services": [
+    {
+      "icon": "FaLaptopCode",
+      "title": "Web Development",
+      "description": "Creating responsive, modern websites and web applications using React, Next.js, and Node.js."
+    },
+    {
+      "icon": "FaServer",
+      "title": "Backend Development",
+      "description": "Building robust server-side applications with Node.js, Python, and Spring Boot."
+    },
+    {
+      "icon": "MdOutlineDesignServices",
+      "title": "UI/UX Design",
+      "description": "Designing user-centered interfaces that are both beautiful and functional using Figma and Adobe tools."
+    },
+    {
+      "icon": "FaMobileAlt",
+      "title": "Responsive Design",
+      "description": "Creating websites that work flawlessly across all devices and screen sizes."
+    },
+    {
+      "icon": "SiWebflow",
+      "title": "CMS Development",
+      "description": "Building custom WordPress solutions that are easy to manage and update."
+    },
+    {
+      "icon": "MdOutlineManageAccounts",
+      "title": "Project Management",
+      "description": "Leading projects from concept to completion with effective communication and planning."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Full Stack Development",
+      "icons": [
+        "FaHtml5",
+        "FaCss3Alt",
+        "SiJavascript",
+        "FaReact",
+        "SiNextdotjs",
+        "SiTypescript",
+        "FaNode",
+        "SiExpress",
+        "FaPython",
+        "SiSpringboot",
+        "FaJava",
+        "TbBrandCpp",
+        "SiMongodb",
+        "SiMysql",
+        "FaWordpress",
+        "SiTailwindcss",
+        "FaBootstrap",
+        "FaGitAlt",
+        "FaGithub"
+      ]
+    },
+    {
+      "title": "UI/UX Design",
+      "icons": [
+        "FaFigma",
+        "SiCanva",
+        "SiAdobephotoshop"
+      ]
+    },
+    {
+      "title": "Project Management & Team Work",
+      "icons": [
+        "FaProjectDiagram",
+        "RiTeamFill"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "SpiritX Coding Challenge - Top 10",
+      "stage": "2025"
+    },
+    {
+      "title": "MoraExtreame by IEEE - Top 40",
+      "stage": "2024"
+    },
+    {
+      "title": "Best Pillar Member - MoraSpirit",
+      "stage": "2023 - 2024"
+    },
+    {
+      "title": "Mind Chanllenge'24 - Participant",
+      "stage": "2024"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Computer Science & Engineering University of Moratuwa",
+      "stage": "Present"
+    },
+    {
+      "title": "Software Engineer - WIWIS AI",
+      "stage": "2025 - Present"
+    },
+    {
+      "title": "Head of Special Projects Pillar - MoraSpirit",
+      "stage": "2025 - Present"
+    },
+    {
+      "title": "Member of Special Projects Pillar - MoraSpirit",
+      "stage": "2023 - 2025"
+    },
+    {
+      "title": "Co-Chairperson Cricket Fiesta - MoraSpirit",
+      "stage": "2024"
+    },
+    {
+      "title": "Co-Chairperson Food Carnival - MoraSpirit",
+      "stage": "2024"
+    },
+    {
+      "title": "OC Member Spitzer 2.0 - MoraSpirit",
+      "stage": "2023"
+    },
+    {
+      "title": "Logistics Team Leader Epilogue'23 - MoraSpirit",
+      "stage": "2023"
+    },
+    {
+      "title": "OC Member SLIOT Challenge - SLIOT",
+      "stage": "2025"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Advanced React - Meta",
+      "stage": "2025"
+    },
+    {
+      "title": "React Basics - Meta",
+      "stage": "2024"
+    },
+    {
+      "title": "Python Programming - UOM",
+      "stage": "2023"
+    },
+    {
+      "title": "Web Design for Beginners - UOM",
+      "stage": "2023"
+    },
+    {
+      "title": "Freelance Master Course - Udemy",
+      "stage": "2023"
+    },
+    {
+      "title": "NFT Crypto Master Course - Udemy",
+      "stage": "2023"
+    },
+    {
+      "title": "Social Media Marketing Master Course - Udemy",
+      "stage": "2023"
+    },
+    {
+      "title": "Youtube Master Course - Udemy",
+      "stage": "2022"
+    },
+    {
+      "title": "Python for Beginners - UOM",
+      "stage": "2022"
+    }
+  ],
+  "personal-info": [
+    {
+      "title": "Pamudu Chandeepa Lokuhewa",
+      "stage": "Name"
+    },
+    {
+      "title": "Department of Computer Science & Engineering University of Moratuwa",
+      "stage": "Education"
+    },
+    {
+      "title": "Taxila Central College",
+      "stage": "Education"
+    },
+    {
+      "title": "Sri Lanka",
+      "stage": "Motherland"
+    }
+  ]
+}
