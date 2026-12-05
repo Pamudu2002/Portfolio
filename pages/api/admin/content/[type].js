@@ -35,12 +35,13 @@ export default adminOnly(async (req, res) => {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  // Rebuild the public page now. If that fails, it still refreshes by itself
-  // within a minute (see `revalidate` in the pages).
-  try {
-    await res.revalidate(contentTypes[type].page);
-  } catch (error) {
-    console.error("Could not refresh the page:", error);
+  // Rebuild the pages that show this content now: its own page and the home
+  // page. If that fails, they still refresh by themselves within a minute
+  // (see `revalidate` in the pages).
+  const pages = new Set([contentTypes[type].page, "/"]);
+  const results = await Promise.allSettled([...pages].map((page) => res.revalidate(page)));
+  for (const result of results) {
+    if (result.status === "rejected") console.error("Could not refresh a page:", result.reason);
   }
   res.status(200).json({ ok: true });
 });

@@ -1,79 +1,137 @@
 import Image from "next/image";
-import ProjectsBtn from "../components/ProjectsBtn";
-import ParticlesContainer from "../components/ParticlesContainer";
-import Avatar from "../components/Avatar";
+import Link from "next/link";
+import Meta from "../components/site/Meta";
+import { Counter, Reveal } from "../components/site/motion";
+import { ArticleRows, ProjectRows } from "../components/site/Rows";
+import About, { SkillStrip } from "../components/site/About";
+import Learn from "../components/site/learn/Learn";
+import { getContent } from "../lib/content";
 
-import { motion } from "framer-motion";
-import { faceIn, fadeIn } from "../variants";
-import Head from "next/head";
+const FEATURED = 4;
 
-const Home = () => {
+// The headline, split into words so they can rise in one after another.
+const HEADLINE = [["Hi,", "I’m", "photo", "Pamudu."], ["I", "build", "for", "the", "web."]];
+
+function Headline() {
+  let delay = 120;
+  const word = (text) => {
+    const style = { animationDelay: `${(delay += 70)}ms` };
+    if (text === "photo") {
+      return (
+        <span className="me" style={style}>
+          <Image src="/avatar3.png" alt="" fill priority sizes="260px" style={{ objectFit: "cover", objectPosition: "50% 24%" }} />
+        </span>
+      );
+    }
+    return <span className={text === "web." ? "mark" : undefined} style={style}>{text}</span>;
+  };
+  return (
+    <h1 aria-label="Hi, I’m Pamudu. I build for the web.">
+      <span aria-hidden="true">
+        {HEADLINE.map((line, i) => (
+          <span key={i}>
+            {i > 0 && <br />}
+            {line.map((text, j) => (
+              <span key={text}>
+                {j > 0 && " "}
+                <span className="w">{word(text)}</span>
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+    </h1>
+  );
+}
+
+export default function Home({ projects, projectCount, articles, articleCount, about }) {
   return (
     <>
-      <Head>
-        <title>{"Welcome to Pamudu's Place"}</title>
-        <meta
-          name="description"
-          content="Welcome to my portfolio website, where creativity meets technology. Explore my projects and discover how I can help you bring your ideas to life."
-        />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-      </Head>
-      <div className="bg-primary/60 h-full">
-        <div className="w-full h-full bg-gradient-to-r from-primary/10 via-black/30 to-black/10">
-          <div className="text-center flex flex-col justify-center xl:pt-40 xl:text-left h-full container mx-auto">
-            <ParticlesContainer />
-            <motion.h1
-              variants={fadeIn("down", 0.2)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="h1"
-            >
-              Transforming Ideas <br /> Into{" "}
-              <span className="text-yellow-400">Digital Reality</span>
-            </motion.h1>
-            <motion.p
-              variants={fadeIn("down", 0.3)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="max-w-sm xl:max-w-xl mx-auto xl:mx-0 mb-10 xl:mb-16"
-            >
-              I’m a passionate web developer with a knack for creating stunning
-              and functional websites.
-            </motion.p>
-            <div className="flex justify-center xl:hidden relative z-20">
-              <ProjectsBtn />
+      <Meta
+        title="Pamudu Chandeepa · Software engineer"
+        description="Pamudu Chandeepa is a software engineer at WIWIS AI and a Computer Science & Engineering student at the University of Moratuwa, Sri Lanka."
+      />
+      <section className="hero">
+        <div>
+          <p className="mono label">
+            <i />
+            Pamudu Chandeepa · Software engineer · Sri Lanka
+          </p>
+          <Headline />
+        </div>
+        <div className="under">
+          <Reveal as="p" className="lead">
+            Software engineer at WIWIS AI and Computer Science &amp; Engineering student at the University of Moratuwa. I build web apps end to end, and I lead the projects and events around them.
+          </Reveal>
+          <Reveal className="side">
+            <div className="nums">
+              <div><Counter to={3} /><span>years building</span></div>
+              <div><Counter to={10} /><span>finished projects</span></div>
+              <div><Counter to={5} /><span>clients</span></div>
             </div>
-            <motion.div
-              variants={fadeIn("down", 0.4)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="hidden xl:flex z-20 relative"
-            >
-              <ProjectsBtn />
-            </motion.div>
+            <div className="acts">
+              <Link className="pill go" href="/projects">See my work</Link>
+              <a className="pill" href="#learn">How things work</a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <SkillStrip skills={about.skills} />
+
+      <section className="band" id="work">
+        <div className="head">
+          <div>
+            <p className="mono label"><i />Work</p>
+            <Reveal as="h2">Selected work</Reveal>
           </div>
         </div>
-        <div className="xl:w-[1350px] h-full absolute right-0 bottom-0">
-          {/* bg img */}
-          <div className="bg-none xl:bg-explosion xl:bg-cover xl:bg-right xl:bg-no-repeat w-full h-full absolute mix-blend-lighten translate-z-0 opacity-50 z-0"></div>
-          {/* <ParticlesContainer/> */}
-          <motion.div
-            variants={fadeIn("up", 0.5)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            transition={{ duration: 1, ease: "easeInOut" }}
-            className="w-full h-full max-w-[737px] max-h-[678px] absolute -bottom-3 lg:bottom-0 lg:right-[8%] "
-          >
-            <Avatar />
-          </motion.div>
+        <ProjectRows projects={projects} />
+        {projectCount > 0 && (
+          <Link className="allrow" href="/projects">
+            <span>All {projectCount} projects</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </section>
+
+      <Learn />
+
+      <About {...about} />
+
+      <section className="band" id="writing" style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="head">
+          <div>
+            <p className="mono label"><i />Writing</p>
+            <Reveal as="h2">Latest writing</Reveal>
+          </div>
+          <Reveal as="p" className="intro soft">Articles I’ve written, mostly for people starting out in programming.</Reveal>
         </div>
-      </div>
+        <ArticleRows articles={articles} brief />
+        {articleCount > 0 && (
+          <Link className="allrow" href="/articles">
+            <span>All {articleCount} articles</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </section>
     </>
   );
-};
+}
 
-export default Home;
+export async function getStaticProps() {
+  const [projects, articles, services, skills, experience, awards, certifications, personalInfo] = await Promise.all(
+    ["projects", "articles", "services", "skills", "experience", "awards", "certifications", "personal-info"].map(getContent)
+  );
+  return {
+    props: {
+      projects: projects.slice(0, FEATURED),
+      projectCount: projects.length,
+      articles: articles.slice(0, FEATURED),
+      articleCount: articles.length,
+      about: { services, skills, experience, awards, certifications, personalInfo },
+    },
+    // Changes from the admin panel refresh the page straight away; this is a fallback.
+    revalidate: 60,
+  };
+}

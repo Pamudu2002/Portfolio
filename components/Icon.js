@@ -36,6 +36,25 @@ export const icons = {
   FaSearch, FaShoppingCart, MdOutlineManageAccounts, FaProjectDiagram, RiTeamFill,
 };
 
+// Readable names, shown next to the icons on the site. Icons in the "General"
+// group have no label and are left out of the skills strip.
+export const iconLabels = {
+  FaHtml5: "HTML", FaCss3Alt: "CSS", SiJavascript: "JavaScript", SiTypescript: "TypeScript",
+  FaReact: "React", SiNextdotjs: "Next.js", FaVuejs: "Vue", FaAngular: "Angular",
+  SiRedux: "Redux", SiTailwindcss: "Tailwind CSS", FaBootstrap: "Bootstrap", FaNode: "Node.js",
+  SiExpress: "Express", SiNestjs: "NestJS", FaPython: "Python", SiDjango: "Django",
+  SiFlask: "Flask", SiFastapi: "FastAPI", FaJava: "Java", SiSpringboot: "Spring Boot",
+  TbBrandCpp: "C++", SiCsharp: "C#", SiGo: "Go", FaPhp: "PHP", FaLaravel: "Laravel",
+  SiKotlin: "Kotlin", SiFlutter: "Flutter", FaAndroid: "Android", SiArduino: "Arduino",
+  SiTensorflow: "TensorFlow", SiPytorch: "PyTorch", SiMongodb: "MongoDB", SiMysql: "MySQL",
+  SiPostgresql: "PostgreSQL", SiRedis: "Redis", SiFirebase: "Firebase", SiSupabase: "Supabase",
+  SiPrisma: "Prisma", SiGraphql: "GraphQL", FaAws: "AWS", SiVercel: "Vercel", FaDocker: "Docker",
+  SiKubernetes: "Kubernetes", FaLinux: "Linux", FaGitAlt: "Git", FaGithub: "GitHub",
+  SiPostman: "Postman", FaWordpress: "WordPress", SiWebflow: "Webflow", FaFigma: "Figma",
+  SiCanva: "Canva", SiAdobephotoshop: "Photoshop", FaProjectDiagram: "Project management",
+  RiTeamFill: "Teamwork", MdOutlineManageAccounts: "Management",
+};
+
 const Icon = ({ name }) => {
   const Component = icons[name];
   return Component ? <Component /> : null;
